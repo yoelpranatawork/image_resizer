@@ -1,0 +1,33 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# PyInstaller build artifacts
+build/
+dist/
+
+# Downloaded AI model weights & partial downloads
+models/
+*.pth
+*.part
+
+# Runtime logs
+*.log
+*.log.*
+
+# Local test files & OS/IDE clutter
+test_images/
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Other files
+*.bat
+*.bak

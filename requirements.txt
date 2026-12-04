@@ -1,0 +1,35 @@
+# ==============================================================================
+# imgresizer Dependencies
+# ==============================================================================
+# IMPORTANT FOR NVIDIA GPU (CUDA) USERS ON WINDOWS:
+# Default PyPI serves the CPU-only build of PyTorch on Windows.
+# Before running `pip install -r requirements.txt`, install PyTorch + torchvision
+# from the PyTorch CUDA wheel index that matches your NVIDIA driver (`nvidia-smi`):
+#
+#   Example (CUDA 12.8):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#
+#   Example (CUDA 13.2 - requires newer NVIDIA driver):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+#
+#   CPU-only fallback machine (no NVIDIA GPU):
+#     pip install torch torchvision
+#
+# Once torch & torchvision are installed, run:
+#   pip install -r requirements.txt
+# ==============================================================================
+
+# Deep Learning & Super-Resolution Model Loader
+torch
+torchvision
+spandrel
+
+# Image I/O & Resizing
+Pillow
+
+# Configuration (YAML)
+PyYAML
+
+# Optional: Packaging into Windows .exe (--onedir)
+# Uncomment or install manually when ready to build the executable:
+PyInstaller

@@ -1,0 +1,99 @@
+# ==============================================================================
+# img_resizer Configuration File
+# ==============================================================================
+# All relative paths (models_dir, log_dir) are resolved relative to the folder
+# containing app.py / img_resizer.exe (unless you provide an absolute path).
+#
+# [device]
+#   mode      : Compute device to use.
+#               Options: "auto" (use CUDA GPU if available, else CPU), "cuda", "cpu"
+#   use_fp16  : Use half-precision (FP16) on CUDA GPUs to halve VRAM usage and
+#               speed up processing. Automatically ignored (uses FP32) on CPU.
+#               Options: true, false
+#   tile_size : Tile size in pixels for AI upscaling (reduces VRAM usage).
+#               Recommended: 512 (6GB+ VRAM), 256 (4GB VRAM), 0 (disable tiling)
+#   tile_pad  : Overlap padding in pixels around each tile to prevent seams.
+#               Recommended: 16 or 32
+#
+# [resize]
+#   default_target   : Default resize target when no CLI target/scale flag is given.
+#                      Presets  : "2k" (long edge 2048), "4k" (long edge 4096),
+#                                 "1080p" (long edge 1920)
+#                      Pixels   : e.g., "1600" (long edge 1600px, ratio preserved)
+#                      Scale    : e.g., "2x", "4x", "0.5x"
+#   max_dimension    : Maximum allowed output width or height in pixels.
+#                      Default 4096 (4K cap for v1; raise e.g. to 8192 later).
+#   downscale_filter : Resampling filter used when downscaling or fitting sizes.
+#                      Options: "lanczos", "bicubic"
+#   preserve_alpha   : Handle transparent images (RGBA) by AI-upscaling RGB and
+#                      resizing the alpha channel cleanly.
+#                      Options: true, false
+#
+# [output]
+#   prefix             : Text added before the original filename (e.g., "out_").
+#   suffix             : Text added after the original filename (e.g., "_result").
+#   include_dimensions : Append final WxH to output name (e.g., img001_result_800x600.png).
+#                        Options: true, false
+#   format             : Output image format.
+#                        Options: "same" (keep input format), "png", "jpg", "webp"
+#   jpeg_quality       : Quality for JPG/WEBP output (1 to 100).
+#   overwrite          : Overwrite existing output file if it already exists.
+#                        Options: true, false
+#   increment_digits   : Zero-padding width when overwrite is false and file exists.
+#                        Example: 3 -> _001, _002 | 1 -> _1, _2
+#
+# [models]
+#   models_dir    : Folder where pre-trained .pth model weights are stored.
+#   auto_download : Automatically download missing model weights on first run.
+#                   Options: true, false
+#   x2_filename   : Filename for 2x super-resolution model.
+#   x2_url        : Download URL for 2x model (used if file is missing).
+#   x4_filename   : Filename for 4x super-resolution model.
+#   x4_url        : Download URL for 4x model (used if file is missing).
+#
+# [logging]
+#   level           : Logging verbosity.
+#                     Options: "DEBUG", "INFO", "WARNING", "ERROR"
+#   console_enabled : Print logs to console (automatically skipped if no console).
+#                     Options: true, false
+#   file_enabled    : Write logs to a rotating log file.
+#                     Options: true, false
+#   log_dir         : Folder for log file ("." = same folder as app.py / .exe).
+#   log_filename    : Name of the log file (e.g., "img_resizer.log").
+#   max_bytes       : Max size in bytes per log file before rotation (5242880 = 5 MB).
+#   backup_count    : Number of rotated backup log files to keep.
+# ==============================================================================
+
+device:
+  mode: auto
+  use_fp16: true
+  tile_size: 256
+  tile_pad: 16
+resize:
+  default_target: 4k
+  max_dimension: 4096
+  downscale_filter: lanczos
+  preserve_alpha: true
+output:
+  prefix: ''
+  suffix: _result
+  include_dimensions: true
+  format: same
+  jpeg_quality: 95
+  overwrite: false
+  increment_digits: 3
+models:
+  models_dir: models
+  auto_download: true
+  x2_filename: RealESRGAN_x2plus.pth
+  x2_url: https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+  x4_filename: RealESRGAN_x4plus.pth
+  x4_url: https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+logging:
+  level: INFO
+  console_enabled: true
+  file_enabled: true
+  log_dir: .
+  log_filename: img_resizer.log
+  max_bytes: 5242880
+  backup_count: 3
